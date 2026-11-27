@@ -12,7 +12,10 @@ const raw = await produceArtifact({
   name,
   platform: 'sing-box',
 });
-const proxies = JSON.parse(raw);
+const parsed = JSON.parse(raw);
+const proxies = (Array.isArray(parsed) ? parsed : (parsed.outbounds || [])).filter(
+  (p) => p && p.tag && !['direct', 'block', 'dns', 'selector', 'urltest'].includes(p.type)
+);
 const config = JSON.parse($content);
 
 const RESIDENTIAL_RE = /(家宽|ATT|住宅|ISP|Residential)/i;
