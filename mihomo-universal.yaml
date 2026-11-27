@@ -38,11 +38,11 @@ dns:
     - https://8.8.8.8/dns-query
   nameserver-policy:
     geosite:private:
-      - 223.5.5.5
-      - 119.29.29.29
+      - 223.5.5.5#DIRECT
+      - 119.29.29.29#DIRECT
     geosite:cn:
-      - https://223.5.5.5/dns-query
-      - https://1.12.12.12/dns-query
+      - https://223.5.5.5/dns-query#DIRECT
+      - https://1.12.12.12/dns-query#DIRECT
     geosite:geolocation-!cn:
       - https://1.1.1.1/dns-query
       - https://8.8.8.8/dns-query
