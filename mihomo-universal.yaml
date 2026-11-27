@@ -240,13 +240,6 @@ proxy-groups:
     tolerance: 50
 
 rule-providers:
-  localareanetwork_0:
-    type: http
-    behavior: classical
-    url: https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@433381ebc4b1de59350fa8bed2a04a888228f801/Clash/LocalAreaNetwork.list
-    path: ./ruleset/localareanetwork_0.list
-    interval: 86400
-    format: text
   banad_1:
     type: http
     behavior: classical
