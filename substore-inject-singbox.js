@@ -78,6 +78,10 @@ const aiRegionTags = regionGroups
   .filter((g) => g.tag !== '🇭🇰 香港节点' && g.tag !== '🏡 家宽节点' && g.tag !== '🌍 其他节点')
   .map((g) => g.tag);
 
+const nonHkTags = proxies
+  .filter((p) => !/(🇭🇰|港|HK|Hong Kong|HKG)/i.test(p.tag))
+  .map((p) => p.tag);
+
 const groups = [];
 groups.push({
   type: 'selector',
@@ -85,14 +89,9 @@ groups.push({
   outbounds: [
     ...(autoRegionTags.length > 0 ? ['♻️ 自动选择'] : []),
     ...regionTags,
-    '☑️ 手动切换',
     '🎯 全球直连',
+    ...allTags,
   ],
-});
-groups.push({
-  type: 'selector',
-  tag: '☑️ 手动切换',
-  outbounds: allTags.length > 0 ? allTags : ['🎯 全球直连'],
 });
 if (autoRegionTags.length > 0) {
   groups.push({
@@ -105,7 +104,7 @@ if (autoRegionTags.length > 0) {
   });
 }
 
-const aiAutoOutbounds = aiRegionTags.length > 0 ? aiRegionTags : allTags;
+const aiAutoOutbounds = aiRegionTags.length > 0 ? aiRegionTags : nonHkTags;
 groups.push({
   type: 'urltest',
   tag: '🤖 AI 自动',
@@ -118,9 +117,12 @@ const aiSelectBase = [
   '🤖 AI 自动',
   ...aiRegionTags,
   ...(residentialTags.length > 0 ? ['🏡 家宽节点'] : []),
-  '☑️ 手动切换',
 ];
-groups.push({ type: 'selector', tag: '🤖 智能 AI', outbounds: aiSelectBase });
+groups.push({
+  type: 'selector',
+  tag: '🤖 智能 AI',
+  outbounds: [...aiSelectBase, ...nonHkTags],
+});
 for (const aiTag of ['🤖 OpenAI', '🤖 Claude', '🤖 Gemini', '🤖 Copilot', '🤖 Grok', '🤖 Perplexity', '🤖 Mistral', '🤖 AI 平台']) {
   groups.push({ type: 'selector', tag: aiTag, outbounds: ['🤖 智能 AI', ...aiSelectBase.slice(1)] });
 }

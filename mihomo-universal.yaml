@@ -50,6 +50,7 @@ dns:
 proxy-groups:
   - name: 🚀 节点选择
     type: select
+    include-all: true
     proxies:
       - ♻️ 自动选择
       - 🇭🇰 香港节点
@@ -61,12 +62,7 @@ proxy-groups:
       - 🇪🇺 欧洲节点
       - 🏡 家宽节点
       - 🌍 其他节点
-      - ☑️ 手动切换
       - DIRECT
-
-  - name: ☑️ 手动切换
-    type: select
-    include-all: true
 
   - name: ♻️ 自动选择
     type: url-test
@@ -84,6 +80,8 @@ proxy-groups:
 
   - name: 🤖 智能 AI
     type: select
+    include-all: true
+    exclude-filter: "(?i)(🇭🇰|港|HK|Hong Kong|HKG)"
     proxies:
       - 🤖 AI 自动
       - 🇺🇸 美国节点
@@ -93,7 +91,6 @@ proxy-groups:
       - 🇰🇷 韩国节点
       - 🇪🇺 欧洲节点
       - 🏡 家宽节点
-      - ☑️ 手动切换
 
   - name: 🤖 AI 自动
     type: url-test
@@ -110,31 +107,31 @@ proxy-groups:
 
   - name: 🤖 OpenAI
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🇹🇼 台湾节点, 🏡 家宽节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🇹🇼 台湾节点, 🏡 家宽节点]
 
   - name: 🤖 Claude
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🇹🇼 台湾节点, 🏡 家宽节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🇹🇼 台湾节点, 🏡 家宽节点]
 
   - name: 🤖 Gemini
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🇹🇼 台湾节点, 🏡 家宽节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🇹🇼 台湾节点, 🏡 家宽节点]
 
   - name: 🤖 Copilot
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🏡 家宽节点]
 
   - name: 🤖 Grok
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🏡 家宽节点]
 
   - name: 🤖 Perplexity
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🏡 家宽节点]
 
   - name: 🤖 Mistral
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🏡 家宽节点]
 
   - name: 🤖 DeepSeek
     type: select
@@ -142,7 +139,7 @@ proxy-groups:
 
   - name: 🤖 AI 平台
     type: select
-    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, ☑️ 手动切换]
+    proxies: [🤖 智能 AI, 🇺🇸 美国节点, 🇯🇵 日本节点, 🇸🇬 新加坡节点, 🏡 家宽节点]
 
   - name: 📲 电报消息
     type: select
