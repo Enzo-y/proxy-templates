@@ -42,9 +42,6 @@ dns:
     geosite:cn:
       - https://223.5.5.5/dns-query
       - https://1.12.12.12/dns-query
-    geosite:geolocation-!cn:
-      - https://1.1.1.1/dns-query
-      - https://8.8.8.8/dns-query
 
 proxy-groups:
   - name: 🚀 节点选择
@@ -303,9 +300,9 @@ rules:
   - IP-CIDR6,fc00::/7,🎯 全球直连,no-resolve
   - IP-CIDR6,fe80::/10,🎯 全球直连,no-resolve
   - RULE-SET,banad_1,🛑 广告拦截
-  - DOMAIN-KEYWORD,stun,REJECT
-  - DST-PORT,3478,REJECT
-  - DST-PORT,19302,REJECT
+  - DOMAIN-KEYWORD,stun,🚀 节点选择
+  - DST-PORT,3478,🚀 节点选择
+  - DST-PORT,19302,🚀 节点选择
   - DOMAIN-SUFFIX,openai.com,🤖 OpenAI
   - DOMAIN-SUFFIX,chatgpt.com,🤖 OpenAI
   - DOMAIN-SUFFIX,oaistatic.com,🤖 OpenAI
