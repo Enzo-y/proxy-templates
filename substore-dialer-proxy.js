@@ -6,6 +6,7 @@ function operator(proxies) {
   const RULES = {
     '🇺🇸 ATT家宽1': '🇺🇸 DM-US',
     '🇺🇸 ATT家宽2': '🇺🇸 PPFlight-US',
+    '🇺🇸 ATT家宽-自建': '🇺🇸 DM-US',
     // '🇺🇸 ATT家宽3': '🇺🇸DM.Echo',
   };
 
